@@ -1,7 +1,7 @@
 title: Brian Yu
-description: 배운 것과 떠오른 생각을 기록하는 개인 블로그입니다.
+description: Notes by Brian Yu on what he’s learning and thinking about.
 url: https://brianyu43.github.io
-lang: ko
+lang: en
 timezone: Asia/Seoul
 permalink: /posts/:title/
 future: false

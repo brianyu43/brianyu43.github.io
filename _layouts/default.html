@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,19 +21,19 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="/assets/style.css?v=2">
-  <script defer src="/assets/theme.js?v=2"></script>
+  <script defer src="/assets/theme.js?v=3"></script>
 </head>
 <body>
-  <a class="skip" href="#main">본문으로 이동</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     {% if page.url == '/' %}
     <h1 class="name">Brian Yu</h1>
     {% else %}
     <a class="name" href="/">Brian Yu</a>
     {% endif %}
-    <nav aria-label="주 메뉴">
-      {% unless page.url == '/' %}<a href="/">글 목록</a>{% endunless %}
-      <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>소개</a>
+    <nav aria-label="Main navigation">
+      {% unless page.url == '/' %}<a href="/">Posts</a>{% endunless %}
+      <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
       <a href="https://github.com/brianyu43">GitHub</a>
       <a href="/feed.xml">RSS</a>
     </nav>
