@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% capture heading %}{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}{% endcapture %}
+  {% assign summary = page.description | default: page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 %}
+  <title>{{ heading | escape }}</title>
+  <meta name="description" content="{{ summary | escape }}">
+  <meta property="og:title" content="{{ heading | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ page.url | absolute_url | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url | escape }}">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" href="/feed.xml" title="Brian Yu">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="/assets/icon.svg" width="28" height="28" alt="">Brian Yu</a>
+      <nav aria-label="주 메뉴">
+        <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>홈</a>
+        <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>소개</a>
+        <span class="divider"></span>
+        <a class="icon" href="https://github.com/brianyu43" aria-label="GitHub" title="GitHub">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.26 3.38.96.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.09 0 0 .98-.31 3.2 1.2a11.2 11.2 0 0 1 5.82 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.61.23 2.8.11 3.09a4.5 4.5 0 0 1 1.2 3.13c0 4.47-2.72 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        </a>
+        <button class="icon" id="theme" type="button" aria-label="화면 모드 전환" hidden>
+          <svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>
+          <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">{{ content }}</main>
+  <footer class="wrap">
+    <span>© {{ site.time | date: "%Y" }} Brian Yu</span>
+    <a href="/feed.xml" aria-label="RSS로 구독"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="4" cy="16" r="1" fill="currentColor"/><path d="M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/></svg>RSS</a>
+  </footer>
+</body>
+</html>

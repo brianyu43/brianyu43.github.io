@@ -1,0 +1,20 @@
+title: Brian Yu
+description: 배운 것과 떠오른 생각을 기록하는 개인 블로그입니다.
+url: https://brianyu43.github.io
+lang: ko
+timezone: Asia/Seoul
+permalink: /posts/:title/
+future: false
+show_drafts: false
+plugins:
+  - jekyll-feed
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
